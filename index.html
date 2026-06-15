@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+    <html lang="es">    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Prueba de HTML con Firebase</title>
+    </head>
+<body>
+    <h1>Registro de usuarios</h1>
+        <input type="text" id="username" placeholder="Ingrese un nombre de usuario">
+            <button onclick="guardar()">
+                Guardar registro
+            </button>
+                <button onclick="mostrar()">
+                    Mostrar registros
+                </button>
+            <hr> 
+        <div id="resultados">
+    </div>
+
+    <script type="module">
+
+    import { initializeApp } 
+        from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+            import {getFirestore, collection, addDoc, getDocs} 
+                from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyByyfLw7vzGKFy5xKqIY3RBJ0amFkp00yU",
+        authDomain: "pruebatssac-b723c.firebaseapp.com",
+        projectId: "pruebatssac-b723c",
+        storageBucket: "pruebatssac-b723c.firebasestorage.app",
+        messagingSenderId: "1089126722527",
+        appId: "1:1089126722527:web:3be73165d3eb81acf4b26a"
+        };
+
+        const app = initializeApp(firebaseConfig);
+
+        const db = getFirestore(app);
+
+        window.guardar = async function() {
+            const username = document.getElementById('username').value;
+            try {
+                await addDoc(collection(db, "usuarios"), {
+                    username: username
+                });
+                alert("Registro guardado exitosamente");
+            } catch (error) {
+                console.log(error);
+                alert("Error al guardar el registro");
+            }
+        }
+
+        window.mostrar = async function() {
+            const consulta = await getDocs(collection(db, "usuarios"));
+            let salida = "";
+            consulta.forEach((doc) => {
+                salida += data = doc.data().username + "<br>";
+            });
+
+        document.getElementById('resultados').innerHTML = salida;
+        }
+
+        </script>
+    </body>
+</html>
